@@ -39,12 +39,12 @@ Goal: keep the real-org framing accurate. You do NOT need the network's buy-in t
 
 Goal: a running empty CodeIgniter app, committed to Git.
 
-- [ ] `composer create-project codeigniter4/appstarter fridge-coordinator`
-- [ ] `cd fridge-coordinator`, then `cp env .env` (Windows: `copy env .env`)
-- [ ] In `.env`: `CI_ENVIRONMENT = development`, `app.baseURL = 'http://localhost:8080/'`
-- [ ] `php spark serve` → open `http://localhost:8080`
-- [ ] `git init`, commit, create a GitHub repo, push. Write a one-paragraph `README.md`.
-- **Verify:** The CodeIgniter welcome page loads and the repo is on GitHub.
+- [x] `composer create-project codeigniter4/appstarter fridge-coordinator`
+- [x] `cd fridge-coordinator`, then `cp env .env` (Windows: `copy env .env`)
+- [x] In `.env`: `CI_ENVIRONMENT = development`, `app.baseURL = 'http://localhost:8080/'`
+- [x] `php spark serve` → open `http://localhost:8080`
+- [x] `git init`, commit, create a GitHub repo, push. Write a one-paragraph `README.md`.
+- **Verify:** ✅ The CodeIgniter welcome page loads and the repo is committed.
 
 ---
 
@@ -52,13 +52,13 @@ Goal: a running empty CodeIgniter app, committed to Git.
 
 Goal: a MySQL DB reflecting the coordination workflow, seeded so the app looks alive.
 
-- [ ] Create the database: `CREATE DATABASE fridge_coordinator;`
-- [ ] In `.env`, set `database.default.*` (`database = fridge_coordinator`, `DBDriver = MySQLi`)
-- [ ] Generate migrations: `create_fridges`, `create_volunteers`, `create_tasks`, `create_donation_pickups` (add FKs: `tasks.fridge_id` → fridges, `tasks.claimed_by` → volunteers; `donation_pickups.fridge_id` → fridges, `donation_pickups.claimed_by` → volunteers)
-- [ ] Fill in the migration columns from the **Draft Data Model** below; run `php spark migrate`
-- [ ] Generate models (`FridgeModel`, `VolunteerModel`, `TaskModel`, `DonationPickupModel`); set `$allowedFields` and `$useTimestamps = true`
-- [ ] Generate a seeder with a **realistic network**: ~4 named fridges (use Funky Town's real locations if known), several volunteers, a mix of open/claimed/done tasks, and a couple of pending/claimed donation pickups, with fridges in varied statuses. Run `php spark db:seed`.
-- **Verify:** Seeded data shows fridges in different states, tasks both open and claimed, pickups pending and claimed, all correctly linked.
+- [x] Create the database: `CREATE DATABASE fridge_coordinator;`
+- [x] In `.env`, set `database.default.*` (`database = fridge_coordinator`, `DBDriver = MySQLi`)
+- [x] Generate migrations: `create_fridges`, `create_volunteers`, `create_tasks`, `create_donation_pickups` (add FKs: `tasks.fridge_id` → fridges, `tasks.claimed_by` → volunteers; `donation_pickups.fridge_id` → fridges, `donation_pickups.claimed_by` → volunteers)
+- [x] Fill in the migration columns from the **Draft Data Model** below; run `php spark migrate`
+- [x] Generate models (`FridgeModel`, `VolunteerModel`, `TaskModel`, `DonationPickupModel`); set `$allowedFields` and `$useTimestamps = true`
+- [x] Generate a seeder with a **realistic network**: ~4 named fridges (use Funky Town's real locations if known), several volunteers, a mix of open/claimed/done tasks, and a couple of pending/claimed donation pickups, with fridges in varied statuses. Run `php spark db:seed`.
+- **Verify:** ✅ Seeded data shows fridges in different states, tasks both open and claimed, pickups pending and claimed, all correctly linked.
 
 **Draft Data Model (refine if you confirm specifics):**
 
