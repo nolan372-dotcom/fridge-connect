@@ -38,8 +38,9 @@
                         </td>
                         <td class="cell-muted hidden sm:table-cell"><?= esc($fridge['area']) ?></td>
                         <td><?= statusBadge($fridge['status']) ?></td>
-                        <td class="cell-muted hidden md:table-cell" style="font-variant-numeric: tabular-nums;">
-                            <?= $fridge['last_checked_at'] ? esc($fridge['last_checked_at']) : '—' ?>
+                        <td class="cell-muted hidden md:table-cell">
+                            <?php $ts = timeSince($fridge['last_checked_at']); ?>
+                            <?= $ts ? esc($ts) . ' ago' : '—' ?>
                         </td>
                         <td class="hidden md:table-cell">
                             <?php if ($fridge['active']): ?>
@@ -50,16 +51,21 @@
                         </td>
                         <td style="text-align: right; white-space: nowrap;">
                             <a href="<?= site_url('fridges/' . $fridge['id'] . '/status') ?>"
-                               class="btn btn-ghost btn-sm" style="color: var(--c-primary); font-weight: 600;">Status</a>
+                               style="font-size: 0.75rem; font-weight: 700; color: var(--c-primary); text-decoration: none; letter-spacing: 0.005em;">Status</a>
+                            <span style="color: var(--c-border); margin: 0 0.375rem; font-size: 0.75rem;">·</span>
                             <a href="<?= site_url('fridges/' . $fridge['id'] . '/edit') ?>"
-                               class="btn btn-ghost btn-sm">Edit</a>
+                               style="font-size: 0.75rem; color: var(--c-muted); text-decoration: none;">Edit</a>
                             <?php if ($fridge['active']): ?>
+                                <span style="color: var(--c-border); margin: 0 0.375rem; font-size: 0.75rem;">·</span>
                                 <form method="post"
                                       action="<?= site_url('fridges/' . $fridge['id'] . '/deactivate') ?>"
                                       class="inline"
                                       onsubmit="return confirm('Deactivate this fridge?')">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-danger-ghost btn-sm">Deactivate</button>
+                                    <button type="submit"
+                                            style="font-size: 0.75rem; color: var(--c-muted); background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;"
+                                            onmouseover="this.style.color='var(--be-fg)'"
+                                            onmouseout="this.style.color='var(--c-muted)'">Deactivate</button>
                                 </form>
                             <?php endif; ?>
                         </td>

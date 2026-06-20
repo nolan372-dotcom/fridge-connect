@@ -28,16 +28,17 @@
             --c-border:     oklch(0.912 0.014 148);
             --c-ink:        oklch(0.140 0.020 148);
             --c-muted:      oklch(0.500 0.020 148);
-            --c-primary:    oklch(0.430 0.158 148);
-            --c-primary-dk: oklch(0.360 0.158 148);
-            --c-primary-lt: oklch(0.955 0.038 148);
+            --c-primary:       oklch(0.430 0.158 148);
+            --c-primary-dk:    oklch(0.360 0.158 148);
+            --c-primary-lt:    oklch(0.955 0.038 148);
+            --c-input-border:  oklch(0.828 0.025 148); /* visibly darker than card borders */
 
             /* status badge: light bg, dark text */
             --bs-bg:  oklch(0.960 0.038 148); --bs-fg:  oklch(0.270 0.128 148);
             --bl-bg:  oklch(0.960 0.060  85); --bl-fg:  oklch(0.400 0.148  65);
             --be-bg:  oklch(0.958 0.050  22); --be-fg:  oklch(0.380 0.188  22);
             --bc-bg:  oklch(0.960 0.062  58); --bc-fg:  oklch(0.390 0.152  55);
-            --bo-bg:  oklch(0.925 0.010   0); --bo-fg:  oklch(0.300 0.020   0);
+            --bo-bg:  oklch(0.905 0.012   0); --bo-fg:  oklch(0.260 0.020   0); /* stronger out-of-order */
 
             /* urgency strip: dark bg, white text */
             --us-stocked:  oklch(0.270 0.128 148);
@@ -156,8 +157,7 @@
 
         /* ── Urgency card (horizontal, attention fridges) ─────── */
         .ucard {
-            display: grid;
-            grid-template-columns: 96px 1fr;
+            display: flex;           /* flex stretches children to full height reliably */
             border: 1px solid var(--c-border);
             border-radius: 8px;
             overflow: hidden;
@@ -168,6 +168,7 @@
         .ucard:hover { box-shadow: 0 2px 12px oklch(0.140 0.020 148 / 0.08); }
 
         .ucard__strip {
+            flex: 0 0 96px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -190,6 +191,7 @@
         .ustrip-out_of_order   { background: var(--us-order); }
 
         .ucard__body {
+            flex: 1;
             padding: 1.25rem 1.375rem;
             display: flex;
             flex-direction: column;
@@ -203,7 +205,7 @@
             line-height: 1.2;
         }
         .ucard__area { font-size: 0.8125rem; color: var(--c-muted); }
-        .ucard__location { font-size: 0.8125rem; color: var(--c-muted); }
+        .ucard__location { font-size: 0.8125rem; color: oklch(0.400 0.018 148); } /* slightly darker than muted for legibility */
         .ucard__time {
             font-size: 0.75rem;
             color: var(--be-fg);
@@ -238,7 +240,7 @@
         /* ── OK fridges (compact cards) ──────────────────────── */
         .ok-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(252px, 1fr)); /* auto-fit collapses empty tracks */
             gap: 0.75rem;
         }
         .ok-card {
@@ -344,7 +346,7 @@
         .input, .select-input, .textarea {
             width: 100%;
             background: var(--c-bg);
-            border: 1px solid var(--c-border);
+            border: 1px solid var(--c-input-border); /* dedicated token, visibly darker than card borders */
             border-radius: 6px;
             padding: 0.5625rem 0.75rem;
             font-size: 0.9375rem;
@@ -409,27 +411,65 @@
         }
         .empty-state p { font-size: 0.9375rem; color: var(--c-muted); }
 
+        /* ── Attention alert ────────────────────────────────────── */
+        .attention-alert {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--be-bg);
+            border: 1px solid oklch(0.855 0.078 22);
+            border-radius: 6px;
+            padding: 0.625rem 1rem;
+            margin-bottom: 1.125rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--be-fg);
+        }
+        .attention-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--be-fg);
+            flex-shrink: 0;
+        }
+
         /* ── Status form options ────────────────────────────────── */
         .status-opt {
             display: flex;
             align-items: center;
             gap: 0.875rem;
             padding: 0.875rem 1rem;
-            border: 1.5px solid var(--c-border);
+            border: 1.5px solid var(--c-input-border); /* matches input borders for visual consistency */
             border-radius: 7px;
             cursor: pointer;
-            transition: border-color 140ms ease, background 140ms ease;
+            transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
             font-size: 0.9375rem;
             font-weight: 500;
             color: var(--c-ink);
         }
-        .status-opt:hover { border-color: oklch(0.800 0.025 148); }
-        .status-opt input[type=radio] { accent-color: var(--c-primary); width: 1rem; height: 1rem; }
-        .status-opt--active-stocked        { background: var(--bs-bg); border-color: var(--bs-fg); color: var(--bs-fg); }
-        .status-opt--active-low            { background: var(--bl-bg); border-color: var(--bl-fg); color: var(--bl-fg); }
-        .status-opt--active-empty          { background: var(--be-bg); border-color: var(--be-fg); color: var(--be-fg); }
-        .status-opt--active-needs_cleaning { background: var(--bc-bg); border-color: var(--bc-fg); color: var(--bc-fg); }
-        .status-opt--active-out_of_order   { background: var(--bo-bg); border-color: var(--bo-fg); color: var(--bo-fg); }
+        .status-opt:hover { border-color: oklch(0.700 0.030 148); background: var(--c-surface); }
+        .status-opt input[type=radio] { accent-color: var(--c-primary); width: 1rem; height: 1rem; flex-shrink: 0; }
+        /* Selected: border + inset shadow ring = unmistakable double-line without layout shift */
+        .status-opt--active-stocked {
+            background: var(--bs-bg); border-color: var(--bs-fg);
+            box-shadow: 0 0 0 1px var(--bs-fg); color: var(--bs-fg); font-weight: 600;
+        }
+        .status-opt--active-low {
+            background: var(--bl-bg); border-color: var(--bl-fg);
+            box-shadow: 0 0 0 1px var(--bl-fg); color: var(--bl-fg); font-weight: 600;
+        }
+        .status-opt--active-empty {
+            background: var(--be-bg); border-color: var(--be-fg);
+            box-shadow: 0 0 0 1px var(--be-fg); color: var(--be-fg); font-weight: 600;
+        }
+        .status-opt--active-needs_cleaning {
+            background: var(--bc-bg); border-color: var(--bc-fg);
+            box-shadow: 0 0 0 1px var(--bc-fg); color: var(--bc-fg); font-weight: 600;
+        }
+        .status-opt--active-out_of_order {
+            background: var(--bo-bg); border-color: var(--bo-fg);
+            box-shadow: 0 0 0 1px var(--bo-fg); color: var(--bo-fg); font-weight: 600;
+        }
 
         /* ── Reduced motion ─────────────────────────────────────── */
         @media (prefers-reduced-motion: reduce) {
@@ -440,12 +480,12 @@
         @media (max-width: 600px) {
             .attention-grid { grid-template-columns: 1fr; }
             .attention-grid > *:first-child { grid-column: auto; }
-            .ucard { grid-template-columns: 72px 1fr; }
+            .ucard__strip { flex: 0 0 72px; }
             .page { padding: 1.5rem 1rem 5rem; }
         }
         @media (max-width: 400px) {
-            .ucard { grid-template-columns: 1fr; }
-            .ucard__strip { padding: 0.625rem 1rem; writing-mode: initial; }
+            .ucard { flex-direction: column; }
+            .ucard__strip { flex: none; padding: 0.625rem 1rem; height: 2.5rem; }
             .ucard__strip-text { writing-mode: initial; transform: none; }
         }
     </style>

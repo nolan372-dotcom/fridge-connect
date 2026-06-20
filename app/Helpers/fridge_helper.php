@@ -28,6 +28,24 @@ if (! function_exists('statusStripLabel')) {
     }
 }
 
+if (! function_exists('timeSince')) {
+    function timeSince(?string $datetime): ?string
+    {
+        if ($datetime === null) {
+            return null;
+        }
+        $diff = (new \DateTime())->diff(new \DateTime($datetime));
+        if ($diff->days >= 1) {
+            return $diff->days . ' day' . ($diff->days !== 1 ? 's' : '');
+        }
+        if ($diff->h >= 1) {
+            return $diff->h . ' hour' . ($diff->h !== 1 ? 's' : '');
+        }
+        $m = max(1, $diff->i);
+        return $m . ' minute' . ($m !== 1 ? 's' : '');
+    }
+}
+
 if (! function_exists('statusBadge')) {
     function statusBadge(string $status): string
     {

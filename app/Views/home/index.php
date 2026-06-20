@@ -28,13 +28,12 @@
 
     <?php if (!empty($attention)): ?>
 
-        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom: 1rem; gap: 1rem;">
-            <p style="font-size: 0.8125rem; font-weight: 700; color: var(--be-fg);">
-                <?= count($attention) ?> location<?= count($attention) !== 1 ? 's' : '' ?> need<?= count($attention) === 1 ? 's' : '' ?> attention
-            </p>
+        <div class="attention-alert">
+            <span class="attention-dot"></span>
+            <?= count($attention) ?> location<?= count($attention) !== 1 ? 's' : '' ?> need<?= count($attention) === 1 ? 's' : '' ?> attention
         </div>
 
-        <div class="attention-grid" style="margin-bottom: <?= !empty($ok) ? '0' : '0' ?>;">
+        <div class="attention-grid">
             <?php foreach ($attention as $fridge): ?>
                 <article class="ucard">
                     <div class="ucard__strip ustrip-<?= esc($fridge['status']) ?>">
@@ -74,7 +73,7 @@
 
         <?php if (!empty($attention)): ?>
             <div class="section-rule">
-                <span class="section-rule__label">All clear</span>
+                <span class="section-rule__label">All clear &middot; <?= count($ok) ?></span>
                 <span class="section-rule__line"></span>
             </div>
         <?php endif; ?>

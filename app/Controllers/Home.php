@@ -30,9 +30,7 @@ class Home extends BaseController
 
         $fridge['is_stale']        = $isStale;
         $fridge['needs_attention'] = $statusNeedsAttention || $isStale;
-        $fridge['time_since_check'] = $fridge['last_checked_at']
-            ? $this->timeSince($fridge['last_checked_at'])
-            : null;
+        $fridge['time_since_check'] = timeSince($fridge['last_checked_at']);
 
         return $fridge;
     }
@@ -47,17 +45,5 @@ class Home extends BaseController
         return $checked < $threshold;
     }
 
-    private function timeSince(string $datetime): string
-    {
-        $diff = (new \DateTime())->diff(new \DateTime($datetime));
 
-        if ($diff->days >= 1) {
-            return $diff->days . ' day' . ($diff->days !== 1 ? 's' : '');
-        }
-        if ($diff->h >= 1) {
-            return $diff->h . ' hour' . ($diff->h !== 1 ? 's' : '');
-        }
-        $m = max(1, $diff->i);
-        return $m . ' minute' . ($m !== 1 ? 's' : '');
-    }
 }
