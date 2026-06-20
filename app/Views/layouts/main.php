@@ -89,6 +89,8 @@
             transition: color 120ms ease;
         }
         .nav__link:hover { color: var(--c-ink); }
+        .nav__link--active { color: var(--c-ink); font-weight: 600; }
+        .nav__link--signout { color: var(--c-muted); }
 
         /* ── Page shell ─────────────────────────────────────── */
         .page { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
@@ -471,16 +473,103 @@
             box-shadow: 0 0 0 1px var(--bo-fg); color: var(--bo-fg); font-weight: 600;
         }
 
+        /* ── Donor type badges ─────────────────────────────────── */
+        .badge-donor-business   { background: oklch(0.953 0.032 290); color: oklch(0.330 0.120 290); }
+        .badge-donor-individual { background: oklch(0.930 0.010 148); color: oklch(0.440 0.020 148); }
+
+        /* ── Task type badges ──────────────────────────────────── */
+        .badge-task-restock { background: oklch(0.952 0.040 240); color: oklch(0.310 0.140 240); }
+        .badge-task-clean   { background: var(--bc-bg); color: var(--bc-fg); }
+        .badge-task-repair  { background: var(--be-bg); color: var(--be-fg); }
+        .badge-task-other   { background: oklch(0.930 0.010 148); color: oklch(0.440 0.020 148); }
+
+        /* ── Task list ─────────────────────────────────────────── */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--c-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .task-row {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--c-surface-2);
+            background: var(--c-bg);
+            transition: background 120ms ease;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-row:hover { background: var(--c-surface); }
+        .task-row--done { opacity: 0.55; }
+        .task-row__type { flex-shrink: 0; }
+        .task-row__body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+            min-width: 0;
+        }
+        .task-row__desc {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--c-ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .task-row__fridge { font-size: 0.75rem; color: var(--c-muted); }
+        .task-row__who { font-size: 0.75rem; color: var(--c-primary); font-weight: 600; }
+        .task-row__meta { flex-shrink: 0; }
+        .task-row__time { font-size: 0.75rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+        .task-row__actions { flex-shrink: 0; }
+
+        /* ── Skip link (accessibility) ──────────────────────────── */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            background: var(--c-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            z-index: 9999;
+            text-decoration: none;
+            border-radius: 0 0 6px 0;
+            transition: top 120ms;
+        }
+        .skip-link:focus { top: 0; }
+
         /* ── Reduced motion ─────────────────────────────────────── */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
         }
 
         /* ── Responsive ─────────────────────────────────────────── */
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
+            /* Nav: scrollable on small screens so all links stay visible */
+            .nav__inner { padding: 0 1rem; gap: 0.75rem; }
+            .nav__links {
+                gap: 1rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-right: 0.25rem;
+            }
+            .nav__links::-webkit-scrollbar { display: none; }
+            .nav__link { font-size: 0.75rem; white-space: nowrap; }
+
+            /* Task rows: hide time column to gain width for description */
+            .task-row__meta { display: none; }
+            .task-row { gap: 0.625rem; padding: 0.75rem 0.875rem; }
+
+            /* Attention grid: single column */
             .attention-grid { grid-template-columns: 1fr; }
             .attention-grid > *:first-child { grid-column: auto; }
             .ucard__strip { flex: 0 0 72px; }
+
             .page { padding: 1.5rem 1rem 5rem; }
         }
         @media (max-width: 400px) {
@@ -490,25 +579,52 @@
         }
     </style>
 </head>
+<?php
+$_seg = service('uri')->getSegment(1) ?? '';
+$_navLink = static function (string $href, string $label, string $seg) use ($_seg): string {
+    $active = $_seg === $seg;
+    return sprintf(
+        '<a href="%s" class="nav__link%s"%s>%s</a>',
+        site_url($href),
+        $active ? ' nav__link--active' : '',
+        $active ? ' aria-current="page"' : '',
+        $label
+    );
+};
+?>
 <body>
 
-<nav class="nav">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav class="nav" aria-label="Main navigation">
     <div class="nav__inner">
         <a href="<?= site_url('/') ?>" class="nav__brand">Fridge Connect</a>
         <div class="nav__links">
-            <a href="<?= site_url('/') ?>"       class="nav__link">Status</a>
-            <a href="<?= site_url('fridges') ?>" class="nav__link">Fridges</a>
+            <?= $_navLink('/', 'Status', '') ?>
+            <?= $_navLink('fridges', 'Fridges', 'fridges') ?>
+            <?= $_navLink('volunteers', 'Volunteers', 'volunteers') ?>
+            <?= $_navLink('tasks', 'Tasks', 'tasks') ?>
+            <?= $_navLink('pickups', 'Pickups', 'pickups') ?>
+            <?php if (auth()->loggedIn()): ?>
+                <a href="<?= site_url('logout') ?>" class="nav__link nav__link--signout">Sign out</a>
+            <?php else: ?>
+                <?= $_navLink('login', 'Sign in', 'login') ?>
+            <?php endif; ?>
         </div>
     </div>
 </nav>
 
-<main class="page">
+<main class="page" id="main-content">
 
     <?php if (session()->getFlashdata('success')): ?>
-        <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
+        <div class="alert alert-success" role="status" aria-live="polite">
+            <?= esc(session()->getFlashdata('success')) ?>
+        </div>
     <?php endif; ?>
     <?php if (session()->getFlashdata('error')): ?>
-        <div class="alert alert-error"><?= esc(session()->getFlashdata('error')) ?></div>
+        <div class="alert alert-error" role="alert" aria-live="assertive">
+            <?= esc(session()->getFlashdata('error')) ?>
+        </div>
     <?php endif; ?>
 
     <?= $this->renderSection('content') ?>

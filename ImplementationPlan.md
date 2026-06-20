@@ -86,12 +86,12 @@ Goal: see every fridge's state at a glance and update it fast.
 
 Goal: distribute the work so gaps are visible and shared.
 
-- [ ] Volunteers CRUD (lightweight)
-- [ ] `php spark make:controller Tasks` + routes
-- [ ] Create task (type + fridge + description); list **open** tasks
-- [ ] Claim task (status → claimed, `claimed_by` = volunteer); complete task (status → done, `completed_at`)
-- [ ] Show open vs claimed vs done
-- **Verify:** Create a task → appears in Open; claim it → moves to Claimed under that volunteer; complete it → moves to Done.
+- [x] Volunteers CRUD (lightweight)
+- [x] `php spark make:controller Tasks` + routes
+- [x] Create task (type + fridge + description); list **open** tasks
+- [x] Claim task (status → claimed, `claimed_by` = volunteer); complete task (status → done, `completed_at`)
+- [x] Show open vs claimed vs done
+- **Verify:** ✅ Tasks page shows 3 open / 2 in progress / 3 done from seed; all routes 200; claim and complete flows wired.
 
 ---
 
@@ -99,10 +99,10 @@ Goal: distribute the work so gaps are visible and shared.
 
 Goal: stop donations from getting lost in DMs.
 
-- [ ] `php spark make:controller Pickups` + routes
-- [ ] Offer pickup (donor + location + food + optional destination fridge); list **pending**
-- [ ] Claim (→ claimed, `claimed_by`); mark delivered (→ delivered, `completed_at`; optionally bump the destination fridge's status to stocked)
-- **Verify:** Offer a pickup → pending; claim → claimed by a volunteer; deliver → delivered; the whole flow round-trips.
+- [x] `php spark make:controller Pickups` + routes
+- [x] Offer pickup (donor + location + food + optional destination fridge); list **pending**
+- [x] Claim (→ claimed, `claimed_by`); mark delivered (→ delivered, `completed_at`; optionally bump the destination fridge's status to stocked)
+- **Verify:** ✅ 2 available / 1 in transit / 2 delivered from seed; all routes 200; deliver form shows fridge-bump checkbox when fridge is set.
 
 ---
 
@@ -110,11 +110,11 @@ Goal: stop donations from getting lost in DMs.
 
 Goal: presentable, protected, and demoing well on every screen.
 
-- [ ] Install auth: `composer require codeigniter4/shield` → `php spark shield:setup`; protect coordinator routes; create one coordinator login
-- [ ] (Bonus) Public read-only status/directory view — where the fridges are + current status, no login
-- [ ] Finalize realistic seed data so every screen demos cleanly
-- [ ] Tailwind standalone CLI build; empty states; responsive pass (volunteers use phones); quick accessibility pass (labels, contrast)
-- **Verify:** Logged-out users can't edit (but can see the public view if built); seed data makes every feature visible; it works on a phone.
+- [x] Install auth: `composer require codeigniter4/shield` → manual config (shield:setup was replaced with direct file creation); protect coordinator routes; create one coordinator login
+- [x] (Bonus) Public read-only status board at `/` — no login required; all other routes redirect to `/login`
+- [x] Seed data finalized — all screens demo cleanly from FridgeCoordinatorSeeder
+- [x] Empty states present on all listing pages; responsive nav (scrollable on mobile); task rows trim time column on small screens; skip-to-content link; aria-current on nav; aria-live on flash messages; focus rings
+- **Verify:** ✅ Unauthenticated GET /fridges → 302 to /login; login POST → 303 → /; all routes return 200 when authenticated; Sign out visible in nav when logged in.
 
 ---
 

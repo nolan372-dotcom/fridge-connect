@@ -30,4 +30,14 @@ class TaskModel extends Model
         'type'      => 'required|in_list[restock,clean,repair,other]',
         'status'    => 'required|in_list[open,claimed,done]',
     ];
+
+    public function getWithDetails(): array
+    {
+        return $this->db->table('tasks')
+            ->select('tasks.*, fridges.name AS fridge_name, volunteers.name AS claimed_by_name')
+            ->join('fridges', 'fridges.id = tasks.fridge_id', 'left')
+            ->join('volunteers', 'volunteers.id = tasks.claimed_by', 'left')
+            ->orderBy('tasks.created_at', 'DESC')
+            ->get()->getResultArray();
+    }
 }

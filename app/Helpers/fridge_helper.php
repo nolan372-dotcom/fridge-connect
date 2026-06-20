@@ -54,3 +54,45 @@ if (! function_exists('statusBadge')) {
             . '</span>';
     }
 }
+
+if (! function_exists('taskTypeLabel')) {
+    function taskTypeLabel(string $type): string
+    {
+        return match ($type) {
+            'restock' => 'Restock',
+            'clean'   => 'Clean',
+            'repair'  => 'Repair',
+            'other'   => 'Other',
+            default   => ucfirst($type),
+        };
+    }
+}
+
+if (! function_exists('taskTypeBadge')) {
+    function taskTypeBadge(string $type): string
+    {
+        return '<span class="badge badge-task-' . esc($type) . '">'
+            . esc(taskTypeLabel($type))
+            . '</span>';
+    }
+}
+
+if (! function_exists('donorTypeLabel')) {
+    function donorTypeLabel(string $type): string
+    {
+        return match ($type) {
+            'business'   => 'Business',
+            'individual' => 'Individual',
+            default      => ucfirst($type),
+        };
+    }
+}
+
+if (! function_exists('donorTypeBadge')) {
+    function donorTypeBadge(string $type): string
+    {
+        return '<span class="badge badge-donor-' . esc($type) . '">'
+            . esc(donorTypeLabel($type))
+            . '</span>';
+    }
+}

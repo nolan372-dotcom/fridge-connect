@@ -31,4 +31,14 @@ class DonationPickupModel extends Model
         'food_description' => 'required',
         'status'           => 'required|in_list[offered,claimed,delivered]',
     ];
+
+    public function getWithDetails(): array
+    {
+        return $this->db->table('donation_pickups')
+            ->select('donation_pickups.*, fridges.name AS fridge_name, volunteers.name AS claimed_by_name')
+            ->join('fridges', 'fridges.id = donation_pickups.fridge_id', 'left')
+            ->join('volunteers', 'volunteers.id = donation_pickups.claimed_by', 'left')
+            ->orderBy('donation_pickups.created_at', 'DESC')
+            ->get()->getResultArray();
+    }
 }
