@@ -74,11 +74,11 @@ Goal: a MySQL DB reflecting the coordination workflow, seeded so the app looks a
 
 Goal: see every fridge's state at a glance and update it fast.
 
-- [ ] `php spark make:controller Fridges` + routes
-- [ ] Fridges list + CRUD (add / edit / deactivate — don't hard-delete)
-- [ ] **Status board at `/`** — all active fridges with current status + time since last check; visibly highlight ones needing attention
-- [ ] "Update status" action (sets status and `last_checked_at = now`)
-- **Verify:** Changing a fridge's status updates the board immediately; a fridge unchecked past the staleness threshold is visibly flagged.
+- [x] `php spark make:controller Fridges` + routes
+- [x] Fridges list + CRUD (add / edit / deactivate — don't hard-delete)
+- [x] **Status board at `/`** — all active fridges with current status + time since last check; visibly highlight ones needing attention
+- [x] "Update status" action (sets status and `last_checked_at = now`)
+- **Verify:** ✅ Status update POSTs → 303 redirect, DB reflects new status and `last_checked_at`; stale/attention fridges flagged with red border on board.
 
 ---
 
