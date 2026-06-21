@@ -59,7 +59,7 @@
                         <div class="ucard__actions">
                             <a href="<?= site_url('fridges/' . $fridge['id'] . '/status') ?>"
                                class="btn btn-primary btn-sm">Update Status</a>
-                            <a href="<?= site_url('fridges/' . $fridge['id'] . '/edit') ?>"
+                            <a href="<?= site_url('fridges/' . $fridge['id'] . '/edit?from=dashboard') ?>"
                                class="btn btn-outline btn-sm">Edit</a>
                         </div>
                     </div>
@@ -97,7 +97,7 @@
                         <div class="ok-card__actions">
                             <a href="<?= site_url('fridges/' . $fridge['id'] . '/status') ?>"
                                class="btn btn-outline btn-sm">Status</a>
-                            <a href="<?= site_url('fridges/' . $fridge['id'] . '/edit') ?>"
+                            <a href="<?= site_url('fridges/' . $fridge['id'] . '/edit?from=dashboard') ?>"
                                class="btn btn-ghost btn-sm">Edit</a>
                         </div>
                     </div>

@@ -97,8 +97,8 @@ The app is now running at [http://localhost:8080](http://localhost:8080).
 
 | Field | Value |
 |-------|-------|
-| Email | `coordinator@fridgeconnect.local` |
-| Password | `password` |
+| Email | `admin@fridgeconnect.com` |
+| Password | `FridgeConnect!` |
 
 The status board at `/` is public. All other pages (fridges, volunteers, tasks, pickups) require this login. Change the password before any real deployment.
 

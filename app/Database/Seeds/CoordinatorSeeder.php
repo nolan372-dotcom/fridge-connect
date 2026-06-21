@@ -22,8 +22,8 @@ class CoordinatorSeeder extends Seeder
         $user = $users->findById($users->getInsertID());
 
         $user->createEmailIdentity([
-            'email'    => 'coordinator@fridgeconnect.local',
-            'password' => 'password',
+            'email'    => 'admin@fridgeconnect.com',
+            'password' => 'FridgeConnect!',
         ]);
 
         $users->activate($user);

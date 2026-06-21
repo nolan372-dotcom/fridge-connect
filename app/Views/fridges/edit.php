@@ -1,7 +1,10 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
 
-<a href="<?= site_url('fridges') ?>" class="back-link">← Fridges</a>
+<?php $fromDashboard = service('request')->getGet('from') === 'dashboard'; ?>
+<?php $cancelUrl = $fromDashboard ? site_url('/') : site_url('fridges'); ?>
+
+<a href="<?= $cancelUrl ?>" class="back-link"><?= $fromDashboard ? '← Status Board' : '← Fridges' ?></a>
 
 <div style="max-width: 520px;">
     <div class="page-hd" style="margin-bottom: 1.5rem;">
@@ -14,7 +17,7 @@
             <?= $this->include('fridges/_form') ?>
             <div style="display: flex; gap: 0.625rem; margin-top: 1.75rem;">
                 <button type="submit" class="btn btn-primary btn-md">Save Changes</button>
-                <a href="<?= site_url('fridges') ?>" class="btn btn-outline btn-md">Cancel</a>
+                <a href="<?= $cancelUrl ?>" class="btn btn-outline btn-md">Cancel</a>
             </div>
         </form>
     </div>
