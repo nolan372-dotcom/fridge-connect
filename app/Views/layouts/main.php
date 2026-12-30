@@ -453,23 +453,23 @@
         .status-opt:hover { border-color: oklch(0.700 0.030 148); background: var(--c-surface); }
         .status-opt input[type=radio] { accent-color: var(--c-primary); width: 1rem; height: 1rem; flex-shrink: 0; }
         /* Selected: border + inset shadow ring = unmistakable double-line without layout shift */
-        .status-opt--active-stocked {
+        .status-opt:has(input[value="stocked"]:checked) {
             background: var(--bs-bg); border-color: var(--bs-fg);
             box-shadow: 0 0 0 1px var(--bs-fg); color: var(--bs-fg); font-weight: 600;
         }
-        .status-opt--active-low {
+        .status-opt:has(input[value="low"]:checked) {
             background: var(--bl-bg); border-color: var(--bl-fg);
             box-shadow: 0 0 0 1px var(--bl-fg); color: var(--bl-fg); font-weight: 600;
         }
-        .status-opt--active-empty {
+        .status-opt:has(input[value="empty"]:checked) {
             background: var(--be-bg); border-color: var(--be-fg);
             box-shadow: 0 0 0 1px var(--be-fg); color: var(--be-fg); font-weight: 600;
         }
-        .status-opt--active-needs_cleaning {
+        .status-opt:has(input[value="needs_cleaning"]:checked) {
             background: var(--bc-bg); border-color: var(--bc-fg);
             box-shadow: 0 0 0 1px var(--bc-fg); color: var(--bc-fg); font-weight: 600;
         }
-        .status-opt--active-out_of_order {
+        .status-opt:has(input[value="out_of_order"]:checked) {
             background: var(--bo-bg); border-color: var(--bo-fg);
             box-shadow: 0 0 0 1px var(--bo-fg); color: var(--bo-fg); font-weight: 600;
         }

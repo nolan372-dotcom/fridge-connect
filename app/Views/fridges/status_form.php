@@ -19,7 +19,7 @@
         <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.375rem;">
             <?php foreach (['stocked', 'low', 'empty', 'needs_cleaning', 'out_of_order'] as $s): ?>
                 <?php $isSelected = $fridge['status'] === $s; ?>
-                <label class="status-opt <?= $isSelected ? 'status-opt--active-' . $s : '' ?>">
+                <label class="status-opt">
                     <input type="radio" name="status" value="<?= $s ?>" <?= $isSelected ? 'checked' : '' ?>>
                     <span><?= esc(statusLabel($s)) ?></span>
                 </label>
